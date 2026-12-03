@@ -1,0 +1,395 @@
+
+:root {
+    --fundo: #121316;
+    --superficie: #1a1c21;
+    --superficie-2: #22252b;
+    --borda: #2c3037;
+    --texto: #d9dbe0;
+    --texto-suave: #8b909a;
+    --destaque: #8fa8c8;
+    --destaque-fundo: rgba(143, 168, 200, .12);
+    --ok: #86b59a;
+    --erro: #c98a8a;
+
+    --fonte: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+
+    --raio: 12px;
+    --transicao: .18s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte);
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.5;
+    background-color: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
+    padding-bottom: 32px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--destaque);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   CABEÇALHO
+   ========================================================= */
+header {
+    padding: 28px 32px 20px;
+    border-bottom: 1px solid var(--borda);
+}
+
+header h1 {
+    font-weight: 500;
+    font-size: clamp(1.4rem, 4vw, 1.9rem);
+    letter-spacing: .12em;
+    text-transform: lowercase;
+    color: var(--texto);
+    animation: surge .5s ease both;
+}
+
+@keyframes surge {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+main {
+    display: flex;
+    gap: 28px;
+    padding: 32px;
+    align-items: flex-start;
+}
+
+/* ---------- Playlist ---------- */
+#playlist {
+    width: 300px;
+    flex-shrink: 0;
+    padding: 20px 14px 16px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+}
+
+#playlist h2,
+#novaMusica h2 {
+    margin: 0 0 14px 4px;
+    font-weight: 500;
+    font-size: .75rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+#listaMusicas {
+    display: grid;
+    gap: 4px;
+}
+
+#playlist li {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 8px 9px 12px;
+    background: transparent;
+    border-radius: 8px;
+    color: var(--texto);
+    cursor: pointer;
+    transition: background-color var(--transicao), color var(--transicao);
+}
+
+#playlist li:hover {
+    background: var(--superficie-2);
+}
+
+#playlist li:active {
+    background: var(--destaque-fundo);
+}
+
+.btnApagar {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--texto-suave);
+    font-size: .9rem;
+    cursor: pointer;
+    opacity: .5;
+    transition: opacity var(--transicao), background-color var(--transicao);
+}
+
+#playlist li:hover .btnApagar {
+    opacity: .9;
+}
+
+.btnApagar:hover {
+    background: rgba(201, 138, 138, .18);
+    opacity: 1;
+}
+
+/* ---------- Palco ---------- */
+#palco {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    padding: 48px 24px 40px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+}
+
+#nomeMusica {
+    font-weight: 500;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    line-height: 1.15;
+    letter-spacing: .01em;
+    color: var(--texto);
+    overflow-wrap: anywhere;
+}
+
+#artista {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 1rem;
+    color: var(--texto-suave);
+}
+
+/* etiqueta: "refrão", "verso"... */
+#tag {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 3px 12px;
+    background: var(--destaque-fundo);
+    border-radius: 999px;
+    font-size: .75rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--destaque);
+}
+
+/* área da letra */
+#letra {
+    max-width: 680px;
+    min-height: 5.5rem;
+    margin: 20px auto 36px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    line-height: 1.45;
+    color: var(--texto);
+    /* as letras vêm com \n — pre-line transforma em quebra de linha real */
+    white-space: pre-line;
+}
+
+#letra:empty::after {
+    content: "...";
+    font-size: 2rem;
+    letter-spacing: 6px;
+    color: var(--borda);
+}
+
+#contador {
+    display: inline-block;
+    margin-bottom: 20px;
+    font-size: .85rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--texto-suave);
+}
+
+#artista:empty,
+#tag:empty,
+#contador:empty {
+    display: none;
+}
+
+/* ---------- Botões ---------- */
+#btnTocar,
+#btnSalvar {
+    padding: 10px 28px;
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    font-family: var(--fonte);
+    font-size: .95rem;
+    font-weight: 500;
+    letter-spacing: .08em;
+    cursor: pointer;
+    transition: background-color var(--transicao), border-color var(--transicao), color var(--transicao);
+}
+
+#btnTocar {
+    display: block;
+    margin: 0 auto;
+    background: var(--destaque-fundo);
+    border-color: var(--destaque);
+    color: var(--destaque);
+}
+
+#btnSalvar {
+    margin-top: 20px;
+    align-self: flex-start;
+    background: var(--superficie-2);
+    color: var(--texto);
+}
+
+#btnTocar:hover:not(:disabled) {
+    background: var(--destaque);
+    color: var(--fundo);
+}
+
+#btnSalvar:hover:not(:disabled) {
+    border-color: var(--destaque);
+    color: var(--destaque);
+}
+
+#btnTocar:active:not(:disabled),
+#btnSalvar:active:not(:disabled) {
+    opacity: .8;
+}
+
+#btnTocar:disabled,
+#btnSalvar:disabled {
+    background: transparent;
+    border-color: var(--borda);
+    color: var(--texto-suave);
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   FORMULÁRIO
+   ========================================================= */
+#novaMusica {
+    max-width: 720px;
+    margin: 0 32px 28px;
+    padding: 24px 24px 28px;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+}
+
+#formMusica {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 640px;
+}
+
+#formMusica label {
+    margin-top: 12px;
+    font-size: .9rem;
+    font-weight: 500;
+    color: var(--texto);
+}
+
+#formMusica input,
+#formMusica textarea {
+    padding: 10px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: var(--fundo);
+    color: var(--texto);
+    font: inherit;
+    transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+#formMusica input::placeholder,
+#formMusica textarea::placeholder {
+    color: var(--texto-suave);
+    opacity: .7;
+}
+
+#formMusica input:focus,
+#formMusica textarea:focus {
+    outline: none;
+    border-color: var(--destaque);
+    box-shadow: 0 0 0 3px var(--destaque-fundo);
+}
+
+#formMusica textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+#formMusica small {
+    font-size: .8rem;
+    color: var(--texto-suave);
+}
+
+/* mensagens */
+#msgForm {
+    margin-top: 10px;
+}
+
+#msgForm:empty {
+    display: none;
+}
+
+#msgForm.ok,
+#msgForm.erro {
+    align-self: flex-start;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: .9rem;
+}
+
+#msgForm.ok   { background: rgba(134, 181, 154, .14); color: var(--ok); }
+#msgForm.erro { background: rgba(201, 138, 138, .14); color: var(--erro); }
+
+/* =========================================================
+   TELAS PEQUENAS
+   ========================================================= */
+@media (max-width: 800px) {
+    main {
+        flex-direction: column;
+        padding: 20px 16px;
+        gap: 20px;
+    }
+
+    #playlist,
+    #palco {
+        width: 100%;
+    }
+
+    #palco {
+        padding: 36px 14px 32px;
+    }
+
+    #novaMusica {
+        margin: 0 16px 24px;
+        padding: 20px 16px 22px;
+    }
+}
+
+@media (max-width: 560px) {
+    header {
+        padding: 20px 16px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

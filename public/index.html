@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karaokê — Player</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <header>
+        <h1>🎤 Karaokê</h1>
+    </header>
+
+    <main>
+        <aside id="playlist">
+            <h2>Músicas Disponíveis</h2>
+            <ul id="listaMusicas"></ul>
+        </aside>
+
+        <section id="palco">
+            <h2 id="nomeMusica">Escolha uma música</h2>
+            <p id="artista"></p>
+            <p id="tag"></p>
+            <p id="letra"></p>
+            <p id="contador"></p>
+            <button id="btnTocar" disabled>▶ Tocar</button>
+        </section>
+    </main>
+
+    <section id="novaMusica">
+        <h2>Adicionar música</h2>
+        <form id="formMusica">
+            <label for="inputNome">Nome da música</label>
+            <input id="inputNome" placeholder="Ex.: 3x4" required>
+
+            <label for="inputArtista">Artista</label>
+            <input id="inputArtista" placeholder="Ex.: Engenheiros do Hawaii" required>
+
+            <label for="inputLetra">Letra da música</label>
+            <textarea id="inputLetra" rows="10" placeholder="Cole ou digite a letra aqui..." required></textarea>
+            <small>Dica: separe versos e refrão com uma linha em branco. Cada bloco vira uma parte da música.</small>
+
+            <button type="submit" id="btnSalvar">Salvar música</button>
+            <p id="msgForm" role="status"></p>
+        </form>
+    </section>
+
+    <script src="player.js"></script>
+</body>
+</html>
